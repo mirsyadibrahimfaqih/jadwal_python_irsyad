@@ -1,0 +1,216 @@
+/* =========================================
+1. CSS VARIABLES & THEME CONFIGURATION
+========================================= */
+.external-links { display: flex; flex-direction: column; gap: 0.8rem; margin-top: 1.5rem; width: 100%; }
+.external-links .link-btn { width: 100%; text-align: center; padding: 0.7rem 1rem; }
+.external-links .btn-change { width: 100%; text-align: center; }
+
+:root {
+    --bg-dark: #0f172a; --bg-glass: rgba(30, 41, 59, 0.7); --border-glass: rgba(148, 163, 184, 0.15);
+    --py-blue: #3b82f6; --py-blue-glow: rgba(59, 130, 246, 0.3); --py-yellow: #fbbf24;
+    --py-yellow-glow: rgba(251, 191, 36, 0.3); --emerald: #10b981; --rose: #f43f5e; --amber: #f59e0b;
+    --text-main: #f1f5f9; --text-muted: #94a3b8;
+    --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'Fira Code', 'Consolas', 'Monaco', monospace;
+    --transition-fast: 0.2s ease; --transition-smooth: 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+    --shadow-soft: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-glow: 0 0 15px var(--py-blue-glow);
+}
+
+[data-theme="light"] {
+    --bg-dark: #f8fafc; --bg-glass: rgba(255, 255, 255, 0.85); --border-glass: rgba(148, 163, 184, 0.2);
+    --text-main: #0f172a; --text-muted: #475569; --shadow-soft: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+/* =========================================
+2. GLOBAL RESET & BASE STYLES
+========================================= */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+    background: radial-gradient(circle at 15% 20%, rgba(59, 130, 246, 0.1), transparent 50%),
+    radial-gradient(circle at 85% 80%, rgba(251, 191, 36, 0.08), transparent 50%), var(--bg-dark);
+    color: var(--text-main); font-family: var(--font-sans); min-height: 100vh; display: flex;
+    overflow-x: hidden; transition: background 0.4s ease, color 0.4s ease; line-height: 1.6;
+}
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-glass); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--py-blue); }
+
+/* =========================================
+3. SIDEBAR & NAVIGATION
+========================================= */
+.sidebar {
+    width: 260px; background: rgba(15, 23, 42, 0.95); border-right: 1px solid var(--border-glass);
+    padding: 2rem 1rem; position: fixed; height: 100vh; z-index: 50; display: flex;
+    flex-direction: column; transition: background 0.3s ease, transform 0.3s ease; backdrop-filter: blur(10px);
+}
+[data-theme="light"] .sidebar { background: rgba(255, 255, 255, 0.95); }
+.brand { font-size: 1.4rem; font-weight: 800; color: var(--py-yellow); margin-bottom: 2.5rem; text-shadow: 0 0 12px var(--py-yellow-glow); letter-spacing: 0.5px; display: flex; align-items: center; gap: 0.6rem; padding-left: 0.5rem; }
+.nav-list { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; flex: 1; }
+.nav-item { padding: 0.9rem 1.2rem; border-radius: 10px; cursor: pointer; color: var(--text-muted); font-weight: 500; transition: var(--transition-fast); display: flex; align-items: center; gap: 0.8rem; border: 1px solid transparent; }
+.nav-item:hover { background: rgba(255, 255, 255, 0.05); color: var(--text-main); transform: translateX(4px); }
+.nav-item.active { background: rgba(59, 130, 246, 0.15); color: var(--py-blue); border-left: 4px solid var(--py-blue); border-top-right-radius: 10px; border-bottom-right-radius: 10px; }
+
+/* =========================================
+4. MAIN CONTENT AREA
+========================================= */
+.main-content { margin-left: 260px; flex: 1; padding: 2.5rem; max-width: 1280px; transition: margin-left 0.3s ease; }
+.view-container { position: relative; min-height: 70vh; }
+.view { display: none; opacity: 0; transform: translateY(20px); transition: var(--transition-smooth); }
+.view.active { display: block; opacity: 1; transform: translateY(0); }
+.view-header { margin-bottom: 2rem; border-bottom: 1px solid var(--border-glass); padding-bottom: 1rem; }
+.view-title { font-size: 1.8rem; margin-bottom: 0.6rem; background: linear-gradient(90deg, var(--py-blue), var(--emerald)); -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: 800; }
+.view-sub { color: var(--text-muted); font-size: 1rem; max-width: 600px; }
+
+/* =========================================
+5. STATS & DASHBOARD CARDS
+========================================= */
+.stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1.2rem; margin-bottom: 2.5rem; }
+.stat-card { background: var(--bg-glass); border: 1px solid var(--border-glass); padding: 1.2rem; border-radius: 14px; backdrop-filter: blur(8px); transition: var(--transition-fast); }
+.stat-card:hover { transform: translateY(-3px); border-color: var(--py-blue); box-shadow: var(--shadow-glow); }
+.stat-label { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 0.4rem; text-transform: uppercase; letter-spacing: 0.5px; }
+.stat-value { font-size: 1.5rem; font-weight: 800; color: var(--emerald); }
+
+/* =========================================
+6. LEARNING MAP & NODES
+========================================= */
+.learning-map { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1.2rem; margin: 2.5rem 0; }
+.map-node { background: var(--bg-glass); border: 1px solid var(--border-glass); padding: 1.2rem 1.8rem; border-radius: 12px; text-align: center; transition: var(--transition-fast); width: 160px; cursor: pointer; position: relative; overflow: hidden; }
+.map-node::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: linear-gradient(90deg, var(--py-blue), var(--py-yellow)); transform: scaleX(0); transition: transform 0.3s ease; }
+.map-node:hover { transform: translateY(-4px); border-color: var(--py-blue); }
+.map-node:hover::before { transform: scaleX(1); }
+.map-node.active-month { border-color: var(--py-yellow); background: rgba(251, 191, 36, 0.08); box-shadow: 0 0 15px var(--py-yellow-glow); }
+.map-node .icon { font-size: 1.8rem; margin-bottom: 0.6rem; display: block; }
+.map-node .label { font-weight: 700; font-size: 0.95rem; color: var(--text-main); }
+.map-connector { width: 50px; height: 3px; background: linear-gradient(90deg, var(--py-blue), transparent); opacity: 0.5; }
+
+/* =========================================
+7. SCHEDULE GRID & DAY CARDS
+========================================= */
+.days-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1.2rem; margin-top: 1.5rem; }
+.day-card { background: var(--bg-glass); border: 1px solid var(--border-glass); border-radius: 12px; padding: 1.2rem; cursor: pointer; transition: var(--transition-fast); position: relative; min-height: 110px; display: flex; flex-direction: column; justify-content: space-between; }
+.day-card:hover { transform: translateY(-3px); border-color: var(--py-blue); box-shadow: var(--shadow-soft); }
+.day-card.completed::after { content: '✓'; position: absolute; top: 10px; right: 10px; color: #0f172a; background: var(--emerald); width: 22px; height: 22px; border-radius: 50%; font-size: 0.75rem; font-weight: bold; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+.day-card.type-study { border-left: 4px solid var(--py-blue); }
+.day-card.type-practice { border-left: 4px solid var(--py-yellow); }
+.day-card.type-project { border: 2px solid var(--rose); }
+.day-card.type-review { border-left: 4px solid var(--amber); }
+.day-card.type-core { border-left: 4px solid var(--emerald); }
+.day-num { font-size: 0.8rem; color: var(--text-muted); font-family: var(--font-mono); font-weight: 600; }
+.day-topic { font-weight: 700; margin-top: 0.5rem; font-size: 0.9rem; line-height: 1.4; color: var(--text-main); }
+.day-type-badge { font-size: 0.7rem; padding: 3px 8px; border-radius: 6px; margin-top: 8px; display: inline-block; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+.badge-core { background: rgba(16, 185, 129, 0.15); color: var(--emerald); }
+.badge-study { background: rgba(59, 130, 246, 0.15); color: var(--py-blue); }
+.badge-practice { background: rgba(251, 191, 36, 0.15); color: var(--py-yellow); }
+.badge-project { background: rgba(244, 63, 94, 0.15); color: var(--rose); }
+.badge-review { background: rgba(245, 158, 11, 0.15); color: var(--amber); }
+
+/* =========================================
+8. MODAL & LEARNING INTERFACE
+========================================= */
+.modal-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.8); z-index: 100; display: none; align-items: center; justify-content: center; padding: 1.5rem; backdrop-filter: blur(8px); opacity: 0; transition: opacity 0.3s ease; }
+.modal-overlay.open { display: flex; opacity: 1; }
+.modal-box { background: #1e293b; border: 1px solid var(--border-glass); width: 100%; max-width: 950px; max-height: 90vh; overflow-y: auto; border-radius: 16px; padding: 2.5rem; position: relative; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); animation: modalSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+@keyframes modalSlideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+[data-theme="light"] .modal-box { background: #ffffff; color: #0f172a; }
+.modal-close { position: absolute; top: 1.5rem; right: 1.5rem; background: rgba(255, 255, 255, 0.1); border: none; color: var(--text-muted); width: 36px; height: 36px; border-radius: 50%; font-size: 1.2rem; cursor: pointer; transition: var(--transition-fast); display: flex; align-items: center; justify-content: center; }
+.modal-close:hover { background: var(--rose); color: white; transform: rotate(90deg); }
+.step-indicator { display: flex; gap: 1rem; margin-bottom: 2rem; font-size: 0.85rem; color: var(--text-muted); flex-wrap: wrap; }
+.step { padding: 0.4rem 1rem; border-radius: 20px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border-glass); }
+.step.active { background: var(--py-blue); color: #fff; border-color: var(--py-blue); font-weight: 600; }
+.mentor-text { line-height: 1.8; color: var(--text-main); margin-bottom: 1.5rem; font-size: 1rem; white-space: pre-wrap; }
+.code-block { background: #0f172a; border: 1px solid #334155; padding: 1.2rem; border-radius: 10px; font-family: var(--font-mono); font-size: 0.9rem; color: #e2e8f0; margin-bottom: 1rem; white-space: pre-wrap; overflow-x: auto; position: relative; }
+.code-block::before { content: 'PYTHON'; position: absolute; top: 0; right: 0; background: var(--py-blue); color: white; font-size: 0.65rem; padding: 2px 8px; border-bottom-left-radius: 8px; font-weight: bold; }
+.code-breakdown { font-size: 0.9rem; color: var(--text-muted); line-height: 1.7; padding-left: 1.2rem; border-left: 3px solid var(--py-blue); white-space: pre-wrap; background: rgba(59, 130, 246, 0.05); padding: 1rem; border-radius: 0 8px 8px 0; }
+.input-area { width: 100%; min-height: 120px; background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 1rem; font-family: var(--font-mono); color: var(--text-main); outline: none; resize: vertical; margin-bottom: 0.8rem; transition: var(--transition-fast); font-size: 0.9rem; }
+.input-area:focus { border-color: var(--py-blue); box-shadow: 0 0 0 3px var(--py-blue-glow); }
+.btn-primary { background: linear-gradient(135deg, var(--py-blue), #2563eb); color: #fff; border: none; padding: 0.9rem; width: 100%; border-radius: 10px; font-weight: 700; cursor: pointer; margin-top: 1rem; transition: var(--transition-fast); font-size: 1rem; letter-spacing: 0.5px; }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 4px 12px var(--py-blue-glow); }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+.btn-change { background: transparent; border: 1px solid var(--emerald); color: var(--emerald); padding: 0.7rem; border-radius: 10px; cursor: pointer; margin-top: 0.8rem; font-size: 0.9rem; width: 100%; transition: var(--transition-fast); font-weight: 600; }
+.btn-change:hover { background: rgba(16, 185, 129, 0.1); }
+.btn-change:disabled { opacity: 0.4; cursor: not-allowed; }
+.feedback { margin-top: 1rem; font-size: 0.95rem; min-height: 1.5rem; line-height: 1.6; padding: 1rem 1.2rem; border-radius: 10px; border-left: 4px solid; display: none; animation: slideIn 0.3s ease; }
+@keyframes slideIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+.feedback.success { background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(5, 150, 105, 0.15)); border-left-color: #10b981; color: #6ee7b7; display: block; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3); }
+[data-theme="light"] .feedback.success { background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(5, 150, 105, 0.1)); color: #059669; }
+.feedback.error { background: linear-gradient(135deg, rgba(239, 68, 68, 0.2), rgba(220, 38, 38, 0.15)); border-left-color: #ef4444; color: #fca5a5; display: block; box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3); }
+[data-theme="light"] .feedback.error { background: linear-gradient(135deg, rgba(239, 68, 68, 0.15), rgba(220, 38, 38, 0.1)); color: #dc2626; }
+.external-links { display: flex; gap: 0.8rem; margin-top: 1.5rem; flex-wrap: wrap; }
+.link-btn { background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border-glass); padding: 0.6rem 1rem; border-radius: 8px; color: var(--text-muted); text-decoration: none; font-size: 0.85rem; transition: var(--transition-fast); font-weight: 500; }
+.link-btn:hover { border-color: var(--py-blue); color: var(--py-blue); background: rgba(59, 130, 246, 0.1); }
+
+/* =========================================
+9. OUTPUT PANEL & PLAYGROUND
+========================================= */
+.output-panel { background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 1rem; margin-top: 1rem; font-family: var(--font-mono); font-size: 0.85rem; max-height: 250px; overflow-y: auto; }
+.output-panel .output-line { color: var(--emerald); padding: 4px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+.output-panel .output-line.error { color: var(--rose); }
+.output-panel .output-line.result { color: var(--py-yellow); }
+.output-panel-header { color: var(--text-muted); font-size: 0.75rem; margin-bottom: 0.8rem; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; }
+.playground-container { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1.5rem; }
+.playground-editor { background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 1.2rem; min-height: 450px; font-family: var(--font-mono); font-size: 0.9rem; color: var(--text-main); outline: none; resize: vertical; width: 100%; transition: var(--transition-fast); }
+.playground-editor:focus { border-color: var(--py-blue); }
+.playground-output { background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 1.2rem; min-height: 450px; font-family: var(--font-mono); font-size: 0.85rem; overflow-y: auto; }
+
+/* =========================================
+10. NOTES, CHARTS & HEATMAP
+========================================= */
+.notes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.2rem; margin-top: 1.5rem; }
+.note-card { background: var(--bg-glass); border: 1px solid var(--border-glass); padding: 1.2rem; border-radius: 12px; transition: var(--transition-fast); }
+.note-card:hover { border-color: var(--py-yellow); }
+.note-header { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--py-blue); margin-bottom: 0.6rem; font-weight: 600; }
+.note-body { color: var(--text-muted); font-size: 0.9rem; white-space: pre-wrap; line-height: 1.6; }
+.charts-section { margin: 2.5rem 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.chart-card { background: var(--bg-glass); border: 1px solid var(--border-glass); padding: 1.5rem; border-radius: 14px; backdrop-filter: blur(8px); }
+.chart-title { font-size: 1.1rem; margin-bottom: 1.2rem; color: var(--py-blue); font-weight: 700; }
+.chart-canvas { width: 100%; height: 220px; display: block; }
+.heatmap { display: grid; grid-template-columns: repeat(30, 1fr); gap: 4px; margin-bottom: 1rem; }
+.heatmap-cell { aspect-ratio: 1; border-radius: 4px; background: rgba(255, 255, 255, 0.05); transition: var(--transition-fast); cursor: pointer; }
+.heatmap-cell.completed { background: var(--emerald); }
+.heatmap-cell.partial { background: rgba(16, 185, 129, 0.4); }
+.heatmap-cell:hover { transform: scale(1.4); z-index: 10; box-shadow: 0 0 8px var(--emerald); }
+.heatmap-label { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.4rem; text-align: center; font-weight: 600; }
+.legend-bar { display: flex; gap: 1.5rem; margin: 1.5rem 0; flex-wrap: wrap; font-size: 0.85rem; color: var(--text-muted); }
+.legend-item { display: flex; align-items: center; gap: 0.5rem; }
+.legend-color { width: 16px; height: 16px; border-radius: 4px; }
+
+/* =========================================
+11. MUSIC WIDGET & UTILITIES
+========================================= */
+.music-widget { position: fixed; bottom: 25px; right: 25px; z-index: 80; transition: var(--transition-smooth); }
+.music-minimized { border-radius: 50%; width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; background: var(--py-blue); cursor: pointer; box-shadow: 0 0 20px var(--py-blue-glow); font-size: 1.4rem; transition: var(--transition-fast); }
+.music-minimized:hover { transform: scale(1.1) rotate(10deg); }
+.music-expanded { width: 300px; background: #1e293b; border: 1px solid var(--border-glass); border-radius: 16px; padding: 1rem; backdrop-filter: blur(12px); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); }
+.channel-row { display: flex; gap: 0.5rem; margin: 0.8rem 0; justify-content: center; flex-wrap: wrap; }
+.channel-btn { padding: 0.4rem 0.8rem; border: 1px solid var(--border-glass); background: transparent; color: var(--text-muted); border-radius: 8px; cursor: pointer; font-size: 0.8rem; transition: var(--transition-fast); font-weight: 500; }
+.channel-btn.active { border-color: var(--py-yellow); color: var(--py-yellow); background: rgba(251, 191, 36, 0.1); }
+.yt-frame { width: 100%; aspect-ratio: 16/9; border-radius: 10px; border: none; margin-top: 0.8rem; }
+.variation-indicator { display: flex; gap: 0.4rem; margin: 0.8rem 0; align-items: center; }
+.var-dot { width: 10px; height: 10px; border-radius: 50%; background: rgba(255, 255, 255, 0.2); transition: var(--transition-fast); }
+.var-dot.active { background: var(--py-blue); box-shadow: 0 0 8px var(--py-blue); transform: scale(1.2); }
+.var-dot.used { background: var(--py-yellow); }
+.var-label { font-size: 0.8rem; color: var(--text-muted); margin-left: 0.6rem; font-weight: 500; }
+
+/* =========================================
+12. RESPONSIVE DESIGN & ANIMATIONS
+========================================= */
+@media (max-width: 1024px) {
+    .charts-section { grid-template-columns: 1fr; }
+    .playground-container { grid-template-columns: 1fr; }
+}
+@media (max-width: 900px) {
+    .sidebar { transform: translateX(-100%); width: 280px; }
+    .sidebar.open { transform: translateX(0); }
+    .main-content { margin-left: 0; padding: 1.5rem; }
+    .learning-map { flex-direction: column; }
+    .map-connector { width: 3px; height: 40px; background: linear-gradient(180deg, var(--py-blue), transparent); }
+    .menu-toggle { display: flex !important; }
+}
+.menu-toggle { position: fixed; top: 1.2rem; left: 1.2rem; z-index: 60; background: var(--py-blue); border: none; width: 44px; height: 44px; border-radius: 10px; cursor: pointer; display: none; align-items: center; justify-content: center; font-size: 1.3rem; color: #fff; box-shadow: 0 4px 12px var(--py-blue-glow); }
+@keyframes pop { 0% { transform: translate(0, 0) scale(1); opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) scale(0); opacity: 0; } }
+.btn-primary.loading { opacity: 0.7; cursor: wait; }
+.output-line { animation: fadeInLine 0.3s ease; }
+@keyframes fadeInLine { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: translateX(0); } }
+#pyodideStatus { padding: 0.3rem 0.8rem; border-radius: 6px; background: rgba(251, 191, 36, 0.1); border: 1px solid var(--py-yellow); }

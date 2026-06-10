@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Mastery Console - Ultimate Edition - Irsyad</title>
+    <meta name="description" content="Platform belajar Python interaktif 6 bulan dengan kurikulum terstruktur, playground, dan pelacakan progres.">
+    <meta name="theme-color" content="#0f172a">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <button class="menu-toggle" id="mobileMenuBtn" aria-label="Toggle Menu">☰</button>
+    
+    <aside class="sidebar" id="sidebar" role="navigation">
+        <div class="brand">🐍 Python Irsyad</div>
+        <ul class="nav-list">
+            <li class="nav-item active" data-target="dashboard" role="button" tabindex="0"><span>🏠</span> Dashboard</li>
+            <li class="nav-item" data-target="schedule" role="button" tabindex="0"><span>📅</span> Jadwal Belajar</li>
+            <li class="nav-item" data-target="notes" role="button" tabindex="0"><span>📚</span> Buku Catatan</li>
+            <li class="nav-item" data-target="playground" role="button" tabindex="0"><span>💻</span> Playground</li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <div class="view-container">
+            <section id="view-dashboard" class="view active" aria-labelledby="dashboard-title">
+                <div class="view-header">
+                    <h2 class="view-title" id="dashboard-title">🗺️ Peta Perjalanan Belajar Python</h2>
+                    <p class="view-sub">Ikuti alur terstruktur dari pemula hingga menjadi Python Developer profesional yang siap kerja.</p>
+                </div>
+                <div class="stats-row">
+                    <div class="stat-card"><div class="stat-label">Materi Selesai</div><div class="stat-value" id="statCompleted">0%</div></div>
+                    <div class="stat-card"><div class="stat-label">Total Catatan</div><div class="stat-value" id="statNotes">0</div></div>
+                    <div class="stat-card"><div class="stat-label">Level Rank</div><div class="stat-value" id="statRank">Newbie 🌱</div></div>
+                    <div class="stat-card"><div class="stat-label">Streak Hari</div><div class="stat-value" id="statStreak">0 🔥</div></div>
+                </div>
+                <div class="learning-map" id="learningMap" role="list"></div>
+                <p style="text-align: center; color: var(--text-muted); margin-top: 1.5rem; font-size: 0.95rem;">Klik salah satu fase di atas untuk mulai belajar 🚀</p>
+                <div class="charts-section">
+                    <div class="chart-card"><div class="chart-title">📊 Progress per Bulan</div><canvas id="progressChart" class="chart-canvas"></canvas></div>
+                    <div class="chart-card"><div class="chart-title">🔥 Activity Heatmap (180 Hari)</div><div id="heatmapContainer"></div></div>
+                </div>
+            </section>
+
+            <section id="view-schedule" class="view" aria-labelledby="schedule-title">
+                <div class="view-header">
+                    <h2 class="view-title" id="schedule-title">📅 Jadwal Kurikulum Python</h2>
+                    <p class="view-sub">Struktur 6 Bulan: 10 Materi Inti + 7 Studi Kasus + 9 Latihan + 3 Project + 1 Review per bulan.</p>
+                </div>
+                <div class="legend-bar">
+                    <span class="legend-item"><span class="legend-color" style="background:var(--emerald);"></span> Materi Inti (Hari 1-10)</span>
+                    <span class="legend-item"><span class="legend-color" style="background:var(--py-blue);"></span> Studi Kasus (Hari 11-17)</span>
+                    <span class="legend-item"><span class="legend-color" style="background:var(--py-yellow);"></span> Latihan (Hari 18-26)</span>
+                    <span class="legend-item"><span class="legend-color" style="background:var(--rose);"></span> Project Akhir (Hari 27-29)</span>
+                    <span class="legend-item"><span class="legend-color" style="background:var(--amber);"></span> Review (Hari 30)</span>
+                </div>
+                <div id="scheduleContainer"></div>
+            </section>
+
+            <section id="view-notes" class="view" aria-labelledby="notes-title">
+                <div class="view-header">
+                    <h2 class="view-title" id="notes-title">📚 Buku Catatan Digital</h2>
+                    <p class="view-sub">Semua catatan harianmu tersimpan otomatis di browser. Tidak akan hilang saat refresh.</p>
+                </div>
+                <div class="notes-grid" id="notesGrid">
+                    <p style="color: var(--text-muted); grid-column: 1/-1; text-align: center; padding: 2rem;">Belum ada catatan. Tulis catatan saat belajar untuk melihatnya di sini!</p>
+                </div>
+            </section>
+
+            <section id="view-playground" class="view" aria-labelledby="playground-title">
+                <div class="view-header">
+                    <h2 class="view-title" id="playground-title">Code Playground</h2>
+                    <p class="view-sub">Area bebas untuk eksperimen kode Python. Python dijalankan langsung di browser menggunakan Pyodide.</p>
+                    <div style="margin-top: 0.8rem; display: flex; align-items: center; gap: 0.5rem;">
+                        <span style="font-size: 0.85rem; color: var(--text-muted);">Status Python:</span>
+                        <span id="pyodideStatus" style="font-size: 0.85rem; color: var(--py-yellow); font-weight: 600;">⏳ Memuat...</span>
+                    </div>
+                </div>
+                <div class="playground-container">
+                    <div>
+                        <textarea class="playground-editor" id="playgroundEditor" placeholder="# Tulis kode Python di sini...&#10;print('Hello, World!')" spellcheck="false"></textarea>
+                        <button class="btn-primary" id="runPlayground">▶️ Jalankan Kode</button>
+                        <button class="btn-change" id="clearPlayground" style="margin-top: 0.8rem;">🗑️ Clear Console</button>
+                    </div>
+                    <div>
+                        <div class="playground-output" id="playgroundOutput">
+                            <div class="output-panel-header">📤 Output Console</div>
+                            <div id="playgroundOutputContent"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div class="modal-overlay" id="learnModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-box">
+            <button class="modal-close" id="closeModal" aria-label="Close Modal">✕</button>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <div class="music-widget" id="musicWidget" aria-label="Music Player"></div>
+
+    <script src="https://unpkg.com/pyodide@0.24.1/pyodide.js"></script>
+    <script src="config.js"></script>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
